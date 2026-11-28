@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Certificado digital A1 (e-CPF e e-CNPJ) por R$ 395,00 na promoção exclusiva da Carteira Digital Sem Fronteira.">
-  <title>Selo Dourado | Certificação Digital A1 — R$ 395,00</title>
+  <meta name="description" content="Promoção exclusiva na Carteira Digital Sem Fronteira: certificado digital e-CPF A1 e e-CNPJ A1 por R$ 395,00.">
+  <title>Selo Dourado | Promoção exclusiva — Certificado Digital A1 por R$ 395,00</title>
+  <link rel="canonical" href="https://site-da-selo-dourado.gruporeisglobal.com/">
+  <link rel="stylesheet" href="css/jarvis.css">
   <link rel="stylesheet" href="css/estilo.css">
   <script src="js/site.js" defer></script>
+  <script src="js/jarvis.js" defer></script>
 </head>
 <body>
-  <!-- Desenho: Maus Dalí Designer (v4, preços só em reais; promoção por tipo) -->
+  <!-- Desenho: Maus Dalí Designer (v4). Versão oficial 28/11/2026: R$ 395,00, título da promoção como principal, motor da Veloz. -->
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="masthead wrap" id="inicio">
     <a class="brand" href="#inicio" aria-label="Selo Dourado, Certificadora Digital">
@@ -21,7 +24,8 @@
       <a href="#certificados">Certificados</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#perguntas">Perguntas</a>
-      <a href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/" target="_blank" rel="noopener noreferrer">Pedir</a>
+      <a href="#pedido">Pedir</a>
+      <a class="nav-carrinho" href="#pedido">Carrinho <b data-carrinho-contagem>0</b></a>
     </nav>
     <nav aria-label="Acessos do Grupo Reis">
       <a href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/" target="_blank" rel="noopener noreferrer">Carteira</a>
@@ -31,17 +35,19 @@
   </header>
   <main id="conteudo">
     <section class="hero wrap" aria-labelledby="titulo">
-      <h1 id="titulo">Promoção exclusiva na Carteira Digital Sem Fronteira — R$ 395,00</h1>
-      <p class="hero-lead">e-CPF e e-CNPJ em arquivo, com validação por videoconferência.</p>
+      <h1 id="titulo" class="promo-title">Promoção exclusiva na Carteira Digital Sem Fronteira</h1>
+      <p class="hero-lead">Certificado digital A1 — e-CPF e e-CNPJ em arquivo, com validação por videoconferência.</p>
       <div class="hero-price">
-        <p class="promo-cpf"><span>e-CPF A1</span> <strong>R$&nbsp;395,00</strong></p>
-        <p class="promo-cnpj"><span>e-CNPJ A1</span> <strong>R$&nbsp;395,00</strong></p>
+        <p class="promo-cpf"><span>e-CPF A1</span> <strong>R$ 395,00</strong></p>
+        <p class="promo-cnpj"><span>e-CNPJ A1</span> <strong>R$ 395,00</strong></p>
+        <p class="note">Pagamento pela Carteira Digital Sem Fronteira.</p>
       </div>
       <div class="actions">
-        <a class="button" data-wallet-promo href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/" target="_blank" rel="noopener">Pedir certificado</a>
-        <button class="button outline" type="button" data-chat>Falar com o Jarvis</button>
+        <button class="button" type="button" data-add="e-cpf-a1">Quero o e-CPF A1</button>
+        <button class="button" type="button" data-add="e-cnpj-a1">Quero o e-CNPJ A1</button>
+        <button class="button outline" type="button" data-jarvis>Falar com o Jarvis</button>
       </div>
-      <p class="note">Cadastre-se na Carteira, faça a recarga por Pix e use a promoção; a conversão é feita na Carteira. Esta página é uma demonstração e não realiza cobranças.</p>
+      <p class="note">Cadastre-se na Carteira, faça a recarga por Pix e pague o seu certificado por lá.</p>
     </section>
 
     <section class="wrap section definition" aria-labelledby="sobre">
@@ -57,20 +63,22 @@
             <h3>e-CPF A1</h3>
             <p class="offer-type">Pessoa física</p>
             <p>Para assinar em seu próprio nome e acessar serviços vinculados ao CPF.</p>
-            <p class="promo-offer"><strong>R$ 395,00</strong></p>
+            <p class="promo-offer">Na Carteira<br><strong>R$ 395,00</strong></p>
+            <p class="full-price"><button class="button" type="button" data-add="e-cpf-a1">Adicionar ao carrinho</button></p>
             <p class="note">Arquivo no computador, com validade em geral de um ano.</p>
           </article>
           <article>
             <h3>e-CNPJ A1</h3>
             <p class="offer-type">Pessoa jurídica</p>
             <p>Para assinar em nome da empresa e acessar serviços vinculados ao CNPJ.</p>
-            <p class="promo-offer"><strong>R$ 395,00</strong></p>
+            <p class="promo-offer">Na Carteira<br><strong>R$ 395,00</strong></p>
+            <p class="full-price"><button class="button" type="button" data-add="e-cnpj-a1">Adicionar ao carrinho</button></p>
             <p class="note">Arquivo no computador, com validade em geral de um ano.</p>
           </article>
         </div>
         <div class="offer-footer actions">
-          <a class="button" href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/" target="_blank" rel="noopener noreferrer">Pedir certificado</a>
-          <button class="button outline" type="button" data-chat>Falar com o Jarvis</button>
+          <a class="button" href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/" target="_blank" rel="noopener noreferrer">Pedir certificado pela Carteira</a>
+          <button class="button outline" type="button" data-jarvis>Falar com o Jarvis</button>
         </div>
       </div>
     </section>
@@ -78,12 +86,12 @@
     <section class="wrap section split" id="como-funciona">
       <div>
         <h2>Como funciona</h2>
-        <p>Experimente com o Jarvis as etapas do atendimento. Todo o percurso abaixo está em demonstração.</p>
+        <p>O Jarvis acompanha você em cada etapa do atendimento.</p>
       </div>
       <ol class="steps">
         <li><strong>Escolha o tipo</strong><p>O Jarvis pergunta se você precisa de e-CPF A1 ou e-CNPJ A1.</p></li>
-        <li><strong>Informe os dados</strong><p>No teste, use dados fictícios. Com os dados, o Jarvis prepara o pedido de certificação.</p></li>
-        <li><strong>Escolha a forma de pagamento</strong><p>Cadastre-se na Carteira, faça a recarga por Pix e use a promoção; a conversão é feita na Carteira. O certificado (e-CPF A1 ou e-CNPJ A1) sai por R$ 395,00. Esta página é uma demonstração.</p></li>
+        <li><strong>Informe os dados</strong><p>Deixe seu nome e WhatsApp no pedido. A equipe da Selo Dourado confirma os documentos com você.</p></li>
+        <li><strong>Escolha a forma de pagamento</strong><p>Cadastre-se na Carteira Digital Sem Fronteira, faça a recarga por Pix e pague R$ 395,00 pelo e-CPF A1 ou pelo e-CNPJ A1.</p></li>
         <li><strong>Valide por videoconferência</strong><p>O link pode chegar por meio do seu contador. Tenha um documento oficial com foto em mãos. No fim da gravação, envie uma captura de tela do encerramento.</p></li>
         <li><strong>Receba o certificado em arquivo</strong><p>O pedido entra na fila do Renato, que aprova cada caso individualmente antes da liberação do A1.</p></li>
       </ol>
@@ -108,30 +116,29 @@
         <details><summary>Como é a videoconferência?</summary><p>Você acessa o link recebido para validar sua identidade por vídeo. Ao final da gravação, envie a captura de tela do encerramento conforme a orientação do atendimento.</p></details>
         <details><summary>Quais documentos devo preparar?</summary><p>Tenha um documento oficial com foto. Para e-CNPJ, o atendimento pode solicitar documentos adicionais da empresa e de seu representante, conforme o caso.</p></details>
         <details><summary>Como funciona a renovação?</summary><p>Antes do vencimento, procure o atendimento ou seu contador para confirmar as condições e solicitar uma nova emissão.</p></details>
-        <details><summary>Quais são as formas de pagamento?</summary><p>Cadastre-se na Carteira, faça a recarga por Pix e use a promoção; a conversão é feita na Carteira. O certificado (e-CPF A1 ou e-CNPJ A1) sai por R$ 395,00. Esta página é uma demonstração.</p></details>
+        <details><summary>Quais são as formas de pagamento?</summary><p>O pagamento é feito pela Carteira Digital Sem Fronteira: cadastre-se, faça a recarga por Pix e pague R$ 395,00 pelo e-CPF A1 ou pelo e-CNPJ A1.</p></details>
       </div>
     </section>
 
     <section class="band" id="pedido">
       <div class="wrap section split">
         <div>
-          <h2>Pedir certificado</h2>
-          <p id="aviso-pedido"><strong>Demonstração. O formulário ainda não envia pedidos.</strong> Os campos estão desabilitados. Para testar o roteiro, use o Jarvis com dados fictícios.</p>
+          <h2>Seu carrinho</h2>
+          <div id="carrinho-linhas" class="carrinho-linhas"><p class="note">Seu carrinho está vazio. Escolha o e-CPF A1 ou o e-CNPJ A1.</p></div>
+          <p class="carrinho-total">Total: <strong id="carrinho-total">R$ 0,00</strong></p>
           <div class="actions order-actions">
-            <a class="button" href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/" target="_blank" rel="noopener noreferrer">Pedir certificado pela Carteira</a>
-            <button class="button outline" type="button" data-chat>Falar com o Jarvis</button>
+            <button class="button outline" type="button" data-jarvis>Falar com o Jarvis</button>
           </div>
         </div>
-        <form aria-describedby="aviso-pedido" autocomplete="off">
-          <fieldset disabled>
+        <form id="form-pedido" autocomplete="on">
+          <fieldset>
             <legend>Dados do pedido</legend>
-            <label for="nome">Nome</label><input id="nome" type="text">
-            <label for="documento">CPF ou CNPJ</label><input id="documento" type="text">
-            <label for="email">E-mail</label><input id="email" type="email">
-            <label for="whatsapp">WhatsApp</label><input id="whatsapp" type="tel">
-            <label for="tipo">Tipo de certificado</label>
-            <select id="tipo"><option value="">Selecione</option><option>e-CPF A1</option><option>e-CNPJ A1</option></select>
-            <button class="button" type="submit" disabled>Enviar pedido</button>
+            <label for="nome">Nome</label><input id="nome" name="nome" type="text" required maxlength="120">
+            <label for="whatsapp">WhatsApp com DDD</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="numeric" required maxlength="20">
+            <label for="email">E-mail</label><input id="email" name="email" type="email" maxlength="160">
+            <button class="button" type="submit" id="btn-pedido" disabled>Fazer pedido</button>
+            <p class="note" id="aviso-pedido" role="status">A equipe da Selo Dourado confirma o pedido com você pelo WhatsApp. O pagamento é feito na Carteira Digital Sem Fronteira.</p>
+            <a class="button" id="btn-pagar" href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/" target="_blank" rel="noopener" hidden>Pagar com a Carteira</a>
           </fieldset>
         </form>
       </div>
@@ -139,14 +146,17 @@
 
     <section class="wrap section" id="pagamento">
       <h2>Pagamento</h2>
-      <p class="pay-intro">O certificado (e-CPF A1 ou e-CNPJ A1) sai por R$ 395,00 pela Carteira Digital Sem Fronteira. Esta página é uma demonstração e não realiza cobranças.</p>
+      <p class="pay-intro">Promoção exclusiva para pagamento pela Carteira Digital Sem Fronteira.</p>
       <div class="pay-options">
         <article>
           <h3>Carteira Digital Sem Fronteira</h3>
           <p class="price">R$ 395,00 <span>e-CPF A1</span></p>
           <p class="price price-cnpj">R$ 395,00 <span>e-CNPJ A1</span></p>
-          <p>Cadastre-se na Carteira, faça a recarga por Pix e use a promoção; a conversão é feita na Carteira.</p>
-          <a class="button" href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/" target="_blank" rel="noopener noreferrer">Pedir certificado</a>
+          <p>Cadastre-se na Carteira, faça a recarga por Pix e pague o certificado por lá.</p>
+          <a class="button" href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/" target="_blank" rel="noopener noreferrer">Pagar com a Carteira</a>
+        </article>
+        <article class="note">
+          <p>Depois do pagamento, a equipe envia o link da videoconferência e o certificado é liberado após a validação.</p>
         </article>
       </div>
     </section>
@@ -161,18 +171,10 @@
       <a href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/" target="_blank" rel="noopener noreferrer">Acessar a Carteira</a>
       <a href="https://comunidade-cervantes.gruporeisglobal.com" target="_blank" rel="noopener noreferrer">Comunidade</a>
       <a href="https://afiliado.gruporeisglobal.com" target="_blank" rel="noopener noreferrer">Indique e ganhe</a>
+      <a class="botao-super-master" href="/gestor/" target="_blank" rel="noopener">Painel Super Master do Gestor</a>
     </nav>
   </footer>
 
-  <dialog id="jarvis" aria-labelledby="chat-titulo" aria-describedby="chat-aviso">
-    <header class="chat-header">
-      <h2 id="chat-titulo">Jarvis</h2>
-      <form method="dialog"><button class="button outline" type="submit">Fechar</button></form>
-    </header>
-    <p class="note" id="chat-aviso">Chat de demonstração. Use apenas os dados fictícios do roteiro.</p>
-    <div id="mensagens" role="log" aria-label="Conversa com o Jarvis" tabindex="0"></div>
-    <div class="actions chat-actions" id="respostas"></div>
-  </dialog>
-  <noscript><p class="wrap">Ative o JavaScript para experimentar o roteiro do Jarvis. As etapas também estão na seção Como funciona.</p></noscript>
+  <noscript><p class="wrap">Ative o JavaScript para usar o carrinho e o chat com o Jarvis.</p></noscript>
 </body>
 </html>

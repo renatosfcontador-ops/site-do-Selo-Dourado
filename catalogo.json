@@ -1,0 +1,8 @@
+{
+  "loja": "Certificadora Selo Dourado",
+  "atualizadoEm": "2026-11-28",
+  "itens": [
+    { "slug": "e-cpf-a1", "nome": "Certificado digital e-CPF A1", "categoria": "Pessoa física", "medida": "arquivo A1, validade em geral de 1 ano", "precoCheio": 395.00 },
+    { "slug": "e-cnpj-a1", "nome": "Certificado digital e-CNPJ A1", "categoria": "Pessoa jurídica", "medida": "arquivo A1, validade em geral de 1 ano", "precoCheio": 395.00 }
+  ]
+}

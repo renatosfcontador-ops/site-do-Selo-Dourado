@@ -1,0 +1,16 @@
+{
+  "loja": {
+    "nome": "Certificadora Selo Dourado",
+    "whatsapp": "",
+    "dominio": "https://site-da-selo-dourado.gruporeisglobal.com",
+    "carteiraUrl": "https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/",
+    "gestorUrl": "/gestor/"
+  },
+  "chat": {
+    "nome": "Jarvis",
+    "papel": "vendedor da Selo Dourado",
+    "modo": "on",
+    "rota": "/api/chat",
+    "entregaDias": 2
+  }
+}

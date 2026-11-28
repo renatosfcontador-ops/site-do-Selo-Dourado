@@ -44,12 +44,14 @@ nav a:hover, nav a:active { text-decoration: underline; }
   padding-block: 1.15rem;
   text-align: right;
 }
+.hero-price .promo-kicker { margin: 0; margin-inline-start: auto; color: var(--color-ink-2); font: 700 var(--text-md)/1.6 var(--font-body); text-wrap: balance; }
 .hero-price .promo-cpf,
 .hero-price .promo-cnpj { margin: .5rem 0 0; }
 .hero-price .promo-cpf span,
 .hero-price .promo-cnpj span { display: block; color: var(--color-secondary); font-size: .95rem; }
-.hero-price .promo-cpf strong,
-.hero-price .promo-cnpj strong { display: block; color: var(--color-ink); font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hero-price .promo-cpf strong { display: block; color: var(--color-ink); font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hero-price .promo-cnpj strong { display: block; color: var(--color-ink); font-size: clamp(1.35rem, 2.8vw, 2.15rem); line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hero-price .note { margin-top: .65rem; font-size: .75rem; }
 .hero .actions { margin-top: .65rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .65rem; }
 .button {
@@ -129,7 +131,8 @@ nav a:hover, nav a:active { text-decoration: underline; }
 .offers article > p:nth-of-type(2) { grid-area: 1 / 2; }
 .offers .promo-offer { grid-area: 1 / 3; margin: 0; text-align: right; color: var(--color-secondary); font-size: .875rem; }
 .offers .promo-offer strong { display: block; color: var(--color-ink); font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.offers .note:not(.promo-offer) { grid-area: 2 / 2; }
+.offers .full-price { grid-area: 2 / 3; text-align: right; }
+.offers .note:not(.full-price):not(.promo-offer) { grid-area: 2 / 2; }
 .offers article p { margin: 0; }
 .offer-footer { margin-top: 1.5rem; }
 
@@ -207,3 +210,15 @@ footer strong { color: var(--color-ink); }
   .split { grid-template-columns: minmax(0, 1fr); }
   .split h2 { max-width: none; }
 }
+
+/* v4 oficial 28/11/2026 — título da promoção, carrinho e botão super master */
+.hero h1.promo-title { max-width: 16ch; font-size: clamp(2.3rem, 6vw, 5.2rem); }
+.nav-carrinho b { display: inline-grid; place-items: center; min-width: 1.4em; margin-left: .25em; padding: 0 .3em; border-radius: 1em; background: var(--color-accent); color: var(--color-ink); font-size: .8rem; }
+.carrinho-linhas { display: grid; gap: .5rem; margin-block: 1rem; }
+.carrinho-linha { display: grid; grid-template-columns: 1fr auto auto; gap: .75rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--color-rule); }
+.carrinho-linha .qtd button { min-width: 36px; min-height: 36px; border: 1px solid var(--color-gold-dark); background: var(--color-paper); cursor: pointer; font-size: 1rem; }
+.carrinho-total { font-size: 1.25rem; }
+#form-pedido fieldset input { width: 100%; }
+#btn-pagar { margin-top: .75rem; }
+.botao-super-master { padding: 0 1rem; border: 2px solid var(--color-accent); border-radius: 999px; background: var(--color-ink); color: #f5d77a !important; font-weight: 700; }
+.botao-super-master:hover { background: var(--color-ink-2); }
