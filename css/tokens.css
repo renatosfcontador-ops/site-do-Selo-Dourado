@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light;
+  --color-paper: #FFFFFF;
+  --color-ink: #000000;
+  --color-ink-2: #181818;
+  --color-accent: #B8913A;
+  --color-gold-dark: #887440;
+  --color-accent-ink: var(--color-ink);
+  --color-rule: #D0B47C;
+  --color-muted: #787878;
+  --color-secondary: #656565;
+  --color-paper-2: #faf8f3;
+  --color-disabled: #eeeae2;
+  --color-backdrop: rgb(0 0 0 / .55);
+  --color-focus: var(--color-gold-dark);
+  --font-display: "Gloock", "Palatino Linotype", Georgia, serif;
+  --font-body: "Hanken Grotesk", Verdana, sans-serif;
+  --text-md: 1rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --container: 73rem;
+  --gap-columns: clamp(1.5rem, 5vw, 5rem);
+  --section-gap: clamp(2.75rem, 7vw, 6rem);
+}
+
+@font-face {
+  font-family: "Gloock";
+  src: url("./fonts/gloock-latin-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("./fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
