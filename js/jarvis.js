@@ -7,6 +7,10 @@
   var CHAVE_SESSAO = 'selo.jarvis.sessao';
   var CHAVE_FONE = 'selo.jarvis.fone';
   var MAX_HISTORICO = 30;
+  // v5: perguntas de preço são respondidas aqui, com os MESMOS números da página (preço cheio + dólar com câmbio do dia).
+  // Evita que o atendimento automático repita preço antigo. Desligar: false (o chat então só envia o resumo de preços no contexto).
+  var RESPONDER_PRECO_LOCAL = true;
+  var RE_PRECO = /pre[çc]o|quanto|custa|custo|valor|valores|d[óo]lar|us\$|r\$|promo|barato|cobr|pagar|pagamento|pix/i;
 
   var cfg = null;
   var el = null;
@@ -164,6 +168,7 @@
           contexto: {
             carrinho: textoCarrinho(),
             pagina: location.pathname,
+            precos: (window.SeloPrecos && SeloPrecos.resumo()) || '',
             entregaDias: (cfg.chat && cfg.chat.entregaDias) || 7
           },
           historico: historico.slice(-MAX_HISTORICO)
@@ -189,6 +194,19 @@
     } finally {
       ocupado = false;
     }
+  }
+
+  async function responderPreco() {
+    if (ocupado) return;
+    ocupado = true;
+    var espera = digitando();
+    try { await Promise.race([SeloPrecos.pronto, new Promise(function (r) { setTimeout(r, 6000); })]); } catch (e) {}
+    await new Promise(function (r) { setTimeout(r, 450); });
+    espera.remove();
+    var texto = SeloPrecos.resposta();
+    bolha(texto, 'bot');
+    historico.push({ papel: 'jarvis', texto: texto });
+    ocupado = false;
   }
 
   function enviar(ev) {
@@ -218,6 +236,7 @@
     bolha(valor, 'eu');
     historico.push({ papel: 'cliente', texto: valor });
     entrada.value = '';
+    if (RESPONDER_PRECO_LOCAL && window.SeloPrecos && RE_PRECO.test(valor)) { responderPreco(); return; }
     falar(valor, 'mensagem');
   }
 

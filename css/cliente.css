@@ -1,0 +1,154 @@
+/* Selo Dourado — Área do cliente (mesma identidade: branco, preto e ouro). */
+.pagina-cliente main { padding-bottom: 2rem; }
+.cli-lead { max-width: 44rem; font-size: 1.1rem; }
+.cli-ola h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; }
+.cli-em-breve h1, .cli-login h1, .cli-sem-pedido h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: .6rem; }
+.cli-demo { margin: 1rem 0 0; padding: .5rem .75rem; border: 1px dashed #9b1c1c; color: #9b1c1c; background: #fff5f5; font-weight: 600; }
+.cli-bloco { border-top: 1px solid var(--color-rule); padding-block: clamp(1.75rem, 4vw, 3rem); }
+.cli-bloco h2 { margin-bottom: .75rem; }
+.cli-itens { list-style: none; padding: 0; margin: .5rem 0; border-top: 2px solid var(--color-accent); }
+.cli-itens li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--color-rule); }
+.cli-total strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.cli-ok { padding: .6rem .8rem; border-left: 4px solid #2f7d32; background: #f2faf2; }
+.cli-pagar article { padding-top: 1rem; }
+.pix-resultado { margin-top: 1rem; display: grid; gap: .4rem; max-width: 26rem; }
+.pix-demo { padding: .5rem .75rem; border: 1px dashed #9b1c1c; background: #fff5f5; color: #6b1212; margin: 0; }
+.pix-qr svg, .pix-qr img { width: 220px; height: 220px; display: block; border: 1px solid var(--color-rule); background: #fff; }
+.cli-valor { margin: 0; font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cli-valor.menor { font-size: 1.3rem; }
+.cli-copiar { display: flex; gap: .5rem; }
+.cli-copiar input { flex: 1; min-width: 0; min-height: 44px; padding-inline: .6rem; border: 1px solid var(--color-muted); font-size: .9rem; }
+.cli-linha { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; counter-reset: etapa; }
+.cli-linha .etapa { position: relative; padding: 2.2rem .5rem .6rem; border-top: 4px solid var(--color-rule); counter-increment: etapa; }
+.cli-linha .etapa::before { content: counter(etapa); position: absolute; top: .5rem; left: .5rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; font-weight: 700; background: var(--color-paper-2); border: 1px solid var(--color-rule); }
+.cli-linha .etapa b { display: block; }
+.cli-linha .etapa span { color: var(--color-secondary); font-size: .875rem; }
+.cli-linha .etapa.feito { border-top-color: #2f7d32; }
+.cli-linha .etapa.feito::before { content: "✓"; background: #2f7d32; color: #fff; border-color: #2f7d32; }
+.cli-linha .etapa.agora { border-top-color: var(--color-accent); }
+.cli-linha .etapa.agora::before { background: var(--color-accent); color: #000; border-color: var(--color-accent); }
+.cli-certs { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); margin: 1rem 0; }
+.cert { padding: 1rem; border: 1px solid var(--color-rule); background: var(--color-paper); }
+.cert h3 { margin: .2rem 0 .5rem; }
+.cert-estado { margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: .8rem; }
+.cert.aguardando { border-left: 4px solid var(--color-accent); }
+.cert.aguardando .cert-estado { color: var(--color-gold-dark); }
+.cert.liberado { border-left: 4px solid #2f7d32; }
+.cert.liberado .cert-estado { color: #2f7d32; }
+.cert-aviso { padding: .45rem .65rem; margin: .5rem 0; font-weight: 600; background: #fff8e6; border-left: 4px solid var(--color-accent); }
+.cert-aviso.d7, .cert-aviso.vencido { background: #fff1f1; border-left-color: #9b1c1c; color: #6b1212; }
+.cert-hist { margin-top: .75rem; font-size: .9rem; }
+.cert-hist ul { padding-left: 1.1rem; }
+.cert-senha { padding: .75rem; border: 1px solid var(--color-rule); background: var(--color-paper-2); }
+.cli-pos { display: grid; gap: 1.25rem var(--gap-columns); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.cli-pos article { padding-top: .75rem; border-top: 2px solid var(--color-accent); }
+.cli-pos details { border-bottom: 1px solid var(--color-rule); }
+.cli-pos summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.cli-pos-resposta:empty { display: none; }
+.cli-pos-resposta { padding: .6rem .8rem; background: var(--color-paper-2); border-left: 4px solid var(--color-accent); }
+.cli-novo { margin-top: 1.5rem; max-width: 34rem; }
+.cli-ind { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.25rem var(--gap-columns); margin: 1rem 0; }
+.cli-codigo { font: 400 clamp(1.8rem, 4vw, 2.6rem)/1.1 var(--font-display); color: var(--color-gold-dark); margin: 0 0 .75rem; letter-spacing: .04em; }
+.cli-saldo { padding: 1rem; border: 1px solid var(--color-rule); background: var(--color-paper-2); }
+.cli-saldo .preco-rotulo { margin: 0; color: var(--color-secondary); font-size: .875rem; }
+.cli-saldo .cli-valor { margin-bottom: .5rem; }
+.ind-lista { padding-left: 1.1rem; }
+.link-botao { background: none; border: 0; padding: 0; color: var(--color-ink); text-decoration: underline; cursor: pointer; font: inherit; }
+.wrap-txt { margin-block: 1.5rem; }
+@media (max-width: 760px) {
+  .cli-linha { grid-template-columns: minmax(0, 1fr); }
+  .cli-linha .etapa { border-top: 0; border-left: 4px solid var(--color-rule); padding: .5rem .5rem .5rem 2.6rem; }
+  .cli-linha .etapa.feito { border-left-color: #2f7d32; }
+  .cli-linha .etapa.agora { border-left-color: var(--color-accent); }
+  .cli-linha .etapa::before { top: .6rem; left: .55rem; }
+  .cli-ind { grid-template-columns: minmax(0, 1fr); }
+  .cli-copiar { flex-direction: column; }
+}
+.cli-demo-previa { position: sticky; top: 2rem; z-index: 5; border-style: solid; border-width: 2px; font-weight: 500; }
+.demo-previa button:disabled { cursor: not-allowed; }
+
+/* 28/11/2026 19:05 — instalar app, videoconferência, chat, senha do certificado, contador de downloads */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cli-instalar { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem var(--gap-columns); align-items: center; margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid var(--color-rule); border-left: 4px solid var(--color-accent); background: var(--color-paper-2); }
+.cli-instalar h2 { font-size: clamp(1.25rem, 2.6vw, 1.6rem); margin: 0 0 .35rem; }
+.cli-instalar p { margin: 0; }
+.instalar-ios { margin-top: .5rem; font-size: .92rem; }
+.instalar-ios ol { margin: .25rem 0 0; padding-left: 1.2rem; }
+.video-passos { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .35rem; }
+.aviso-senha { padding: 1rem 1.1rem; border: 3px solid #9b1c1c; background: #fff1f1; color: #4a0d0d; }
+.aviso-senha p { margin: .3rem 0; }
+.aviso-senha-titulo { font-weight: 800; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .02em; color: #9b1c1c; }
+.video-fila:empty { display: none; }
+.video-fila { margin: 1rem 0 .5rem; }
+#btn-video, .btn-video-chat, .btn-video-etapa { background: #1f5f2a; border-color: #1f5f2a; color: #fff; }
+.btn-video-etapa { margin-top: .5rem; min-height: 38px; padding: .4rem .7rem; font-size: .85rem; }
+.chat { display: grid; grid-template-rows: auto minmax(16rem, 26rem) auto auto auto; border: 1px solid var(--color-rule); background: #fbfaf7; max-width: 46rem; }
+.chat-cab { display: flex; align-items: center; gap: .6rem; padding: .6rem .8rem; background: var(--color-ink-2); color: #fff; }
+.chat-cab small { display: block; color: #e9dcb6; font-size: .78rem; }
+.chat-avatar { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--color-accent); color: #000; font-weight: 800; font-size: .8rem; }
+.chat-msgs { overflow-y: auto; padding: .8rem; display: flex; flex-direction: column; gap: .5rem; background: #f4f1ea; }
+.chat-msg { max-width: 80%; padding: .5rem .7rem .35rem; border-radius: 10px; background: #fff; box-shadow: 0 1px 1px rgb(0 0 0 / .08); overflow-wrap: anywhere; }
+.chat-msg.cliente { align-self: flex-end; background: #fff7df; border: 1px solid #ecd9a4; }
+.chat-msg.equipe { align-self: flex-start; }
+.chat-msg p { margin: .15rem 0; }
+.chat-msg time { display: block; text-align: right; color: var(--color-secondary); font-size: .72rem; }
+.chat-quem { display: block; font-size: .78rem; color: var(--color-gold-dark); }
+.chat-etq { display: inline-block; margin-bottom: .2rem; padding: 0 .4rem; font-size: .7rem; font-weight: 700; border-radius: 999px; background: #ece4cf; color: #5a4a1c; }
+.chat-etq.etq-documento { background: #e3eefc; color: #1b3f73; }
+.chat-etq.etq-print-senha { background: #fde7e7; color: #7a1717; }
+.chat-etq.etq-video-link { background: #e2f3e4; color: #1f5f2a; }
+.chat-img img { display: block; max-width: 220px; max-height: 180px; margin: .25rem 0; border-radius: 6px; border: 1px solid var(--color-rule); }
+.chat-arq { display: inline-block; padding: .3rem .5rem; background: var(--color-paper-2); border: 1px solid var(--color-rule); font-size: .85rem; }
+.chat-demo { display: block; color: #9b1c1c; font-weight: 700; font-size: .72rem; }
+.btn-video-chat { margin-top: .4rem; }
+.chat-previas { display: flex; gap: .5rem; flex-wrap: wrap; padding: .5rem .8rem; border-top: 1px solid var(--color-rule); background: #fff; }
+.chat-previa { position: relative; margin: 0; width: 88px; font-size: .7rem; }
+.chat-previa img, .chat-previa span { display: grid; place-items: center; width: 88px; height: 66px; object-fit: cover; border: 1px solid var(--color-rule); font-size: 1.6rem; }
+.chat-previa figcaption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-previa button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: #000; color: #fff; cursor: pointer; }
+.chat-form { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: .4rem; padding: .5rem; border-top: 1px solid var(--color-rule); background: #fff; align-items: end; }
+.chat-form textarea { min-height: 46px; max-height: 9rem; resize: vertical; padding: .6rem; border: 1px solid var(--color-muted); font: inherit; }
+.chat-form select { min-height: 46px; border: 1px solid var(--color-muted); background: #fff; padding: 0 .3rem; font: inherit; font-size: .85rem; }
+.chat-anexar { cursor: pointer; }
+.chat-aviso { margin: 0; padding: 0 .8rem .5rem; }
+.chat-aviso:empty { display: none; }
+.senha-cert { margin-top: 1.5rem; max-width: 46rem; padding: 1rem 1.1rem; border: 1px solid var(--color-rule); border-top: 3px solid var(--color-accent); background: var(--color-paper); }
+.senha-cert h3 { margin: 0 0 .4rem; }
+.senha-regra { padding: .6rem .75rem; background: var(--color-paper-2); border-left: 4px solid var(--color-accent); }
+.senha-linha { display: flex; gap: .4rem; }
+.senha-linha input { flex: 1; min-width: 0; min-height: 44px; padding: 0 .6rem; border: 1px solid var(--color-muted); font: inherit; letter-spacing: .08em; }
+.senha-medidor { height: 6px; margin: .4rem 0 .2rem; background: #eee; }
+.senha-medidor span { display: block; height: 100%; width: 0; transition: width .2s; background: #9b1c1c; }
+.senha-medidor span.media { background: #c38b10; }
+.senha-medidor span.forte { background: #2f7d32; }
+.senha-dicas:empty { display: none; }
+.senha-mascara { font-size: 2rem; letter-spacing: .2em; margin: 0; }
+.senha-enviada { padding: .75rem; border: 1px solid #2f7d32; background: #f2faf2; }
+.cert-contador { margin: .6rem 0; padding: .6rem .7rem; background: var(--color-paper-2); border: 1px solid var(--color-rule); }
+.cert-contador p { margin: .1rem 0; }
+.cert-barra { height: 8px; background: #e8e2d2; margin: .35rem 0; }
+.cert-barra span { display: block; height: 100%; background: #2f7d32; }
+.cert-barra.passou span { background: #c38b10; }
+.cert-extrato { width: 100%; margin-top: .5rem; border-collapse: collapse; font-size: .85rem; }
+.cert-extrato caption { text-align: left; font-weight: 700; padding-bottom: .25rem; }
+.cert-extrato th, .cert-extrato td { text-align: left; padding: .35rem .3rem; border-bottom: 1px solid var(--color-rule); }
+.cert-extrato td:last-child, .cert-extrato th:last-child { text-align: right; white-space: nowrap; }
+.cert-extrato tfoot td { font-weight: 700; }
+@media (max-width: 760px) {
+  .cli-instalar { grid-template-columns: minmax(0, 1fr); }
+  .chat-form { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .chat-form textarea { grid-column: 1 / -1; grid-row: 1; min-height: 72px; }
+  .chat-form select { min-width: 0; }
+  .chat-msg { max-width: 92%; }
+}
+/* 29/11/2026 — 3 telas, blocos do ecossistema e ancoragem */
+.cli-abas{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px;border-bottom:1px solid var(--color-rule,#ddd)}
+.cli-abas button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;color:inherit;opacity:.65}
+.cli-abas button[aria-selected="true"]{opacity:1;border-bottom-color:var(--color-accent,#b8860b)}
+.cli-eco h2{margin-top:.2rem}
+.cli-eco-status{font-size:.92rem;opacity:.8}
+.cli-eco-botao{font-size:1.05rem;padding:.9rem 1.4rem}
+.cli-ancora-tab{width:100%;border-collapse:collapse;margin:8px 0 4px}
+.cli-ancora-tab th,.cli-ancora-tab td{padding:8px;border-bottom:1px solid var(--color-rule,#ddd);text-align:left}
+.cli-ancora-tab td:last-child{color:var(--color-gold-dark,#8a6d1d)}
+.cli-economize{font-style:normal;color:var(--color-gold-dark,#8a6d1d)}

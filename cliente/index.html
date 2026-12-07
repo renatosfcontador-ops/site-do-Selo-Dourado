@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="selo-modo" content="producao">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <title>Área do cliente | Selo Dourado</title>
+  <link rel="stylesheet" href="/css/estilo.css?v=20261129g">
+  <link rel="stylesheet" href="/css/cliente.css?v=20261129g">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#181818">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Selo Dourado">
+  <link rel="apple-touch-icon" href="/img/icone-192.png">
+  <script src="/js/precos.js?v=20261129g" defer></script>
+  <script src="/js/vendor/qrcode.js?v=20261129g" defer></script>
+  <script src="/js/cliente-login.js?v=20261129g" defer></script>
+  <script src="/js/cliente.js?v=20261129g" defer></script>
+  <script src="/js/cliente-extras.js?v=20261129g" defer></script>
+  <script src="/js/rodape.js?v=20261129g" defer></script>
+  <script src="/js/cliente-telas.js?v=20261129g" defer></script>
+</head>
+<body class="pagina-cliente">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="masthead wrap" id="inicio">
+    <div class="brand-bloco">
+      <img class="selo-cabecalho" src="/img/selo-dourado-64.svg" alt="Selo Dourado" width="64" height="64" decoding="async" onerror="this.onerror=null;this.src='/img/selo-dourado-64.png'">
+      <a class="brand" href="/" aria-label="Selo Dourado, Certificadora Digital — voltar ao site">
+        <span>SELO <b>DOURADO</b></span>
+        <small>Certificadora digital</small>
+      </a>
+    </div>
+    <nav aria-label="Área do cliente">
+      <a href="#principal" data-ir-aba="principal">Início</a>
+      <a href="#acompanhamento" data-ir-aba="pedido">Meu pedido</a>
+      <a href="#meu-certificado" data-ir-aba="pos">Pós-venda</a>
+      <a href="/">← Voltar ao site</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="wrap">
+    <!-- Sem login: pede o Google -->
+    <section class="section cli-login" id="cli-login" hidden aria-labelledby="t-login">
+      <h1 id="t-login">Área do cliente</h1>
+      <p class="cli-lead">Que bom ter você aqui! Entre com a sua conta Google para ver seus pedidos, pagar, acompanhar a emissão e baixar o seu certificado.</p>
+      <div id="cli-google-botao" class="login-google-botao"></div>
+      <button class="button" type="button" id="cli-login-dev" hidden>Entrar com o Google (simulado — só teste local)</button>
+      <p class="note" id="login-aviso" role="status"></p>
+      <p class="note privacidade"><strong>Privacidade (LGPD):</strong> usamos seu nome, e-mail do Google, WhatsApp e CPF só para emitir o certificado, falar com você sobre o pedido, lembrar da renovação e calcular o bônus de indicação. Não vendemos seus dados. Você pode pedir para ver, corrigir ou apagar seus dados com a equipe da Selo Dourado.</p>
+    </section>
+
+    <!-- Site oficial enquanto o login Google e o Worker novo não estão ligados (meta selo-area-cliente=em-breve) -->
+    <section class="section cli-em-breve" id="cli-em-breve" hidden aria-labelledby="t-em-breve">
+      <h1 id="t-em-breve">Área do Cliente — em breve</h1>
+      <p class="cli-lead">Estamos preparando a sua Área do Cliente, com login pela conta Google, acompanhamento do pedido e download do certificado.</p>
+      <p>Enquanto isso, o pedido continua pelo site normalmente: escolha o certificado, preencha seus dados e a equipe da Selo Dourado chama você no WhatsApp para os documentos e a videoconferência.</p>
+      <p><a class="button" href="/#certificados">Escolher meu certificado</a> <a class="button outline" href="/#pedido">Ir para o pedido</a></p>
+    </section>
+
+    <!-- Login feito, mas sem pedido no banco: a área completa é só para quem já comprou -->
+    <section class="section cli-sem-pedido" id="cli-sem-pedido" hidden aria-labelledby="t-sem-pedido">
+      <h1 id="t-sem-pedido">Olá, <span data-cli-nome>cliente</span>!</h1>
+      <p class="cli-lead">Que bom te ver por aqui. A Área do Cliente é para quem já fez um pedido com a Selo Dourado — e ainda não encontramos um pedido na sua conta Google <b data-cli-email></b>.</p>
+      <p>Escolha o seu certificado A1 e, depois do pedido, tudo aparece aqui: pagamento, videoconferência, download e indicações.</p>
+      <p><a class="button" href="/#certificados">Escolher meu certificado</a></p>
+      <p class="note">Comprou com outro e-mail? <button type="button" class="link-botao" data-sair>Sair e entrar com outra conta Google</button></p>
+    </section>
+
+    <div id="cli-area" hidden>
+      <p class="cli-demo" id="cli-demo" hidden>Modo demonstração (teste local): dados fictícios, nenhum pagamento real.</p>
+      <section class="section cli-ola" aria-labelledby="cli-ola">
+        <h1 id="cli-ola">Olá, <span data-cli-nome>cliente</span>!</h1>
+        <p class="cli-lead">Seja muito bem-vindo à Selo Dourado. Este espaço é só seu: toda a sua experiência, da compra ao uso do certificado e ao pós-venda, acontece aqui dentro. Se surgir qualquer dúvida, é só chamar a gente.</p>
+        <p class="note">Você entrou com <b data-cli-email></b>. <button type="button" class="link-botao" id="cli-sair" data-sair>Sair</button></p>
+      </section>
+      <nav class="cli-abas" role="tablist" aria-label="Sua área">
+        <button type="button" role="tab" data-aba="principal" aria-selected="true">Início e pagamento</button>
+        <button type="button" role="tab" data-aba="pedido" aria-selected="false">Meu pedido</button>
+        <button type="button" role="tab" data-aba="pos" aria-selected="false">Pós-venda</button>
+      </nav>
+      <div class="cli-aba" data-aba-painel="principal">
+      <section class="section cli-bloco cli-eco" id="eco-carteira" aria-labelledby="t-eco-carteira">
+        <p class="preco-rotulo">1 · Carteira Digital Sem Fronteira</p>
+        <h2 id="t-eco-carteira">A sua conta em dólar do Grupo Reis</h2>
+        <p>A Carteira é a conta digital do ecossistema Grupo Reis. Ela trabalha em dólar: você recarrega por Pix, na cotação do dia, ou por cartão, e paga os produtos da casa por ela. <strong>Quem usa a Carteira sempre consegue promoções</strong>, e este certificado é um exemplo: pela Carteira ele sai bem mais barato.</p>
+        <p class="cli-eco-status" data-eco-status="carteira">Vamos conferir, pelo seu login Google, se você já tem Carteira.</p>
+        <a class="button cli-eco-botao" data-eco-link="carteira" href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/" target="_blank" rel="noopener">Abrir a Carteira</a>
+      </section>
+      <section class="section cli-bloco" id="indicacao" aria-labelledby="t-ind">
+        <p class="preco-rotulo">2 · Indique e ganhe</p>
+        <h2 id="t-ind">Indique e ganhe R$ 50 por certificado</h2>
+        <p>Gostou do atendimento? Compartilhe o seu link. Cada certificado vendido por indicação sua vale <strong>R$ 50,00 de bônus</strong> para você.</p>
+        <div class="cli-ind">
+          <div>
+            <p class="preco-rotulo">Seu código</p>
+            <p class="cli-codigo" data-ind-codigo>—</p>
+            <label for="ind-link">Seu link de indicação</label>
+            <div class="cli-copiar"><input id="ind-link" readonly><button class="button" type="button" id="btn-copiar-ind">Copiar link</button></div>
+            <p class="note" id="ind-copiado" role="status"></p>
+          </div>
+          <div class="cli-saldo">
+            <p class="preco-rotulo">Bônus liberado</p><p class="cli-valor" data-ind-saldo>R$ 0,00</p>
+            <p class="preco-rotulo">Aguardando a venda ser concluída</p><p class="cli-valor menor" data-ind-pendente>R$ 0,00</p>
+            <p class="note">O bônus vale quando o certificado indicado é pago e emitido. O pagamento do bônus é combinado com a equipe (nada é pago automaticamente pelo site).</p>
+          </div>
+        </div>
+        <h3>Suas indicações</h3>
+        <ul id="ind-lista" class="ind-lista"></ul>
+        <p>Você escolhe: indicar <strong>só o certificado digital</strong>, com o link acima, ou <strong>toda a linha de produtos do Grupo Reis</strong>, pelo Portal dos Afiliados. A regra é a mesma: cada venda indicada por você rende o seu bônus, e as pessoas que você trouxer, quando indicarem, geram mais 10 e 5 para você.</p>
+        <a class="button cli-eco-botao" data-eco-link="afiliados" href="https://afiliado.gruporeisglobal.com/" target="_blank" rel="noopener">Indicar toda a linha do Grupo Reis</a>
+        <p class="cli-eco-status" data-eco-status="afiliados"></p>
+      </section>
+      <section class="section cli-bloco cli-eco" id="eco-comunidade" aria-labelledby="t-eco-comunidade">
+        <p class="preco-rotulo">3 · Comunidade Cervantes</p>
+        <h2 id="t-eco-comunidade">Compre, venda e troque com quem é da casa</h2>
+        <p>A Comunidade é o espaço dos clientes do Grupo Reis: classificados, brechó e desapega, com pagamento garantido pela Carteira. Lá você acompanha novidades, lançamentos e oportunidades do ecossistema.</p>
+        <p class="cli-eco-status" data-eco-status="comunidade">Vamos conferir se você já faz parte da Comunidade.</p>
+        <a class="button cli-eco-botao" data-eco-link="comunidade" href="https://comunidade-cervantes.gruporeisglobal.com/" target="_blank" rel="noopener">Abrir a Comunidade</a>
+      </section>
+      <section class="section cli-bloco" id="pedido-atual" aria-labelledby="t-pedido">
+        <h2 id="t-pedido">Confirme o seu pedido</h2>
+        <div id="cli-pedido" class="cli-pedido"></div>
+      </section>
+      <section class="section cli-bloco" id="pagar" aria-labelledby="t-pagar">
+        <p class="preco-rotulo">4 · Pagamento</p>
+        <h2 id="t-pagar">Pagamento</h2>
+        <div class="cli-ancora" id="cli-ancora"></div>
+        <div class="pay-options cli-pagar">
+          <article id="cli-carteira" class="dica-carteira">
+            <h3>Pague pela Carteira Digital Sem Fronteira, <em class="cli-economize">e economize</em></h3>
+            <p id="cli-carteira-valores"></p>
+            <p>A Carteira trabalha em dólar e só recebe depósito em dólar. A recarga pode ser feita por Pix, pela cotação do dólar do dia, ou por cartão. Cadastre-se, recarregue e pague por lá.</p>
+            <a class="button cli-eco-botao" data-pagar-carteira href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/">Pagar pela Carteira</a>
+            <p class="note" id="cli-carteira-status" role="status"></p>
+          </article>
+          <article id="cli-pix">
+            <h3>Pix (preço cheio)</h3>
+            <p>Gere o QR Code e pague pelo app do seu banco. Assim que o pagamento cair, a etapa “Pagamento” fica verde aqui embaixo.</p>
+            <button class="button" type="button" id="btn-gerar-pix">Gerar QR Code Pix</button>
+            <div id="pix-resultado" class="pix-resultado" hidden aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+      </div>
+      <div class="cli-aba" data-aba-painel="pedido" hidden>
+      <section class="section cli-bloco" id="acompanhamento" aria-labelledby="t-acomp">
+        <h2 id="t-acomp">Acompanhe o seu pedido</h2>
+        <ol id="cli-linha" class="cli-linha"></ol>
+      </section>
+      <section class="section cli-bloco" id="videoconferencia" aria-labelledby="t-video">
+        <h2 id="t-video">Videoconferência</h2>
+        <ol class="video-passos">
+          <li><b>A equipe manda o link pelo chat</b> aqui da área: aparece o botão “Entrar na videoconferência”.</li>
+          <li><b>Entra na fila</b> de atendimento e aguarda a sua vez (tenha um documento oficial com foto em mãos).</li>
+          <li><b>A atendente faz algumas perguntas</b> para confirmar a sua identidade.</li>
+          <li><b>No final, ela pede que você tire um print da tela onde aparece a senha.</b> Envie esse print pelo chat aqui embaixo ou pelo WhatsApp.</li>
+        </ol>
+        <div class="aviso-senha" role="alert">
+          <p class="aviso-senha-titulo">Atenção: guarde bem a senha do certificado</p>
+          <p>Se você perder essa senha, <strong>perde o certificado</strong>. Ninguém consegue gerar outra senha: nem a empresa emissora de São Paulo, nem a Selo Dourado. Seria preciso comprar e emitir um certificado novo.</p>
+          <p>Faça o print da tela da senha, guarde em lugar seguro e envie para nós pelo chat ou pelo WhatsApp.</p>
+        </div>
+        <p class="video-fila" id="video-fila"></p>
+        <a class="button" id="btn-video" href="#" aria-disabled="true" hidden>Entrar na fila da videoconferência</a>
+      </section>
+      <section class="section cli-bloco" id="atendimento" aria-labelledby="t-chat">
+        <h2 id="t-chat">Fale com a equipe</h2>
+        <p class="note">Converse com o Jarvis, o atendimento da Selo Dourado. Ele responde na hora; se quiser uma pessoa, é só pedir. Você pode mandar texto, fotos, prints (cole com Ctrl+V) e arquivos PDF.</p>
+        <div class="chat" id="chat">
+          <div class="chat-cab"><span class="chat-avatar" aria-hidden="true">SD</span><div><b>Atendimento Selo Dourado</b><small id="chat-status">Jarvis responde na hora · a equipe humana entra quando você pedir</small></div></div>
+          <div class="chat-msgs" id="chat-msgs" role="log" aria-live="polite" aria-label="Mensagens do atendimento"></div>
+          <div class="chat-previas" id="chat-previas" hidden></div>
+          <form class="chat-form" id="chat-form" autocomplete="off">
+            <label class="chat-anexar button outline" for="chat-arquivo" title="Anexar foto ou arquivo">Anexar<input type="file" id="chat-arquivo" accept="image/png,image/jpeg,image/webp,application/pdf" multiple hidden></label>
+            <label for="chat-etiqueta" class="sr">Tipo da mensagem</label>
+            <select id="chat-etiqueta" title="Tipo da mensagem (ajuda a equipe a organizar a sua ficha)"><option value="">Mensagem</option><option value="dado-pessoal">Dado pessoal</option><option value="documento">Documento</option><option value="print-senha">Print da senha</option></select>
+            <label for="chat-texto" class="sr">Mensagem</label>
+            <textarea id="chat-texto" rows="1" maxlength="2000" placeholder="Escreva sua mensagem ou cole um print (Ctrl+V)"></textarea>
+            <button class="button" type="submit" id="chat-enviar">Enviar</button>
+          </form>
+          <p class="note chat-aviso" id="chat-aviso" role="status"></p>
+        </div>
+
+        <div class="senha-cert" id="senha-cert">
+          <h3>Senha do seu certificado</h3>
+          <p>Informe aqui (e não na conversa) a senha forte que você quer para o seu certificado.</p>
+          <p class="senha-regra"><strong>Como cuidamos da sua senha:</strong> você escolhe a senha e envia por aqui. Ela fica guardada <b>criptografada</b>, visível só para a equipe que emite o certificado, <b>por até 30 dias</b>, e depois é <b>apagada automaticamente</b>. Ela nunca aparece no histórico do chat. <b>Guarde a sua senha em lugar seguro:</b> depois dos 30 dias nós não temos mais a senha, e se você perder, será preciso fazer um certificado novo.</p>
+          <form id="senha-form" autocomplete="off" novalidate>
+            <label for="senha-campo">Senha desejada</label>
+            <div class="senha-linha"><input id="senha-campo" type="password" autocomplete="new-password" maxlength="64" spellcheck="false" aria-describedby="senha-forca senha-dicas"><button class="button outline" type="button" id="senha-ver" aria-pressed="false">Mostrar</button></div>
+            <div class="senha-medidor" aria-hidden="true"><span id="senha-barra"></span></div>
+            <p class="note" id="senha-forca" role="status">Use pelo menos 10 caracteres, com maiúscula, minúscula, número e símbolo.</p>
+            <ul class="senha-dicas" id="senha-dicas"></ul>
+            <button class="button" type="submit" id="senha-enviar" disabled>Enviar senha com segurança</button>
+          </form>
+          <div class="senha-enviada" id="senha-enviada" hidden>
+            <p class="senha-mascara" aria-label="Senha enviada e oculta">••••••••••</p>
+            <p id="senha-enviada-txt"></p>
+          </div>
+        </div>
+      </section>
+      </div>
+      <div class="cli-aba" data-aba-painel="pos" hidden>
+      <section class="section cli-bloco" id="meu-certificado" aria-labelledby="t-cert">
+        <h2 id="t-cert">Meu certificado</h2>
+        <p class="note">O arquivo A1 fica guardado com criptografia e só você, entrando com o Google, pode baixar — a qualquer momento durante a validade (em geral 1 ano).</p>
+        <div id="cli-certs" class="cli-certs"></div>
+        <p class="note cert-senha"><strong>Sobre a senha do certificado:</strong> a senha é a que você escolheu. Nós a guardamos criptografada por até 30 dias e depois ela é apagada; a partir daí ninguém consegue recuperá-la nem gerar outra. A gente libera o certificado, mas quem guarda a senha é você: anote em lugar seguro, junto com o print da tela da senha. Sem ela o arquivo não pode ser instalado, e será preciso fazer um certificado novo.</p>
+      </section>
+      <section class="section cli-bloco" id="pos-venda" aria-labelledby="t-pos">
+        <h2 id="t-pos">Depois da compra, conte com a gente</h2>
+        <div class="cli-pos">
+          <article>
+            <h3>Lembrete de renovação</h3>
+            <p id="cli-renovacao">Vamos lembrar você antes do certificado vencer, para nada parar.</p>
+          </article>
+          <article>
+            <h3>Como está o seu certificado?</h3>
+            <div class="actions">
+              <button class="button outline" type="button" data-pos="instalado">Já instalei</button>
+              <button class="button outline" type="button" data-pos="ajuda">Preciso de ajuda para instalar</button>
+              <button class="button outline" type="button" data-pos="uso">Onde posso usar?</button>
+            </div>
+            <p id="cli-pos-resposta" class="cli-pos-resposta" role="status"></p>
+          </article>
+          <article id="ajuda-instalacao">
+            <h3>Ajuda de instalação</h3>
+            <details><summary>No Windows</summary><ol><li>Baixe o arquivo do certificado aqui em “Meu certificado”.</li><li>Dê dois cliques no arquivo .pfx e clique em “Avançar”.</li><li>Digite a senha que você criou na emissão.</li><li>Deixe o Windows escolher o local e conclua.</li></ol></details>
+            <details><summary>No Mac</summary><ol><li>Baixe o arquivo do certificado.</li><li>Dê dois cliques: o “Acesso às Chaves” abre.</li><li>Escolha “início de sessão” e digite a senha da emissão.</li></ol></details>
+            <details><summary>Ainda com dúvida?</summary><p>Fale com o Jarvis no site ou com a equipe pelo WhatsApp informado no pedido. A gente te ajuda passo a passo.</p></details>
+          </article>
+        </div>
+        <form id="form-novo" class="cli-novo" novalidate>
+          <fieldset>
+            <legend>Pedir outro certificado (para você, sua empresa ou outra pessoa)</legend>
+            <label for="novo-produto">Certificado</label>
+            <select id="novo-produto" name="produto"><option value="e-cnpj-a1">e-CNPJ A1 — R$ 395,00</option><option value="e-cpf-a1">e-CPF A1 — R$ 355,00</option></select>
+            <label for="novo-para">Para quem?</label>
+            <select id="novo-para" name="para"><option value="proprio">Para mim (renovação)</option><option value="empresa">Para a minha empresa</option><option value="outra-pessoa">Para outra pessoa</option></select>
+            <label for="novo-titular">Nome do titular (empresa ou pessoa)</label><input id="novo-titular" name="titular" maxlength="120">
+            <label for="novo-doc">CPF ou CNPJ do titular</label><input id="novo-doc" name="doc" inputmode="numeric" maxlength="18">
+            <button class="button" type="submit">Fazer este pedido</button>
+            <p class="note" id="novo-aviso" role="status"></p>
+          </fieldset>
+        </form>
+      </section>
+      <section class="cli-instalar" id="instalar" aria-labelledby="t-instalar">
+        <div>
+          <h2 id="t-instalar">Tenha a Selo Dourado no seu celular e computador</h2>
+          <p>Instale o app da Área do Cliente: ao abrir pelo ícone, você já cai aqui, com o botão para baixar o seu certificado.</p>
+        </div>
+        <div class="cli-instalar-acoes">
+          <button class="button" type="button" id="btn-instalar">Instalar o app</button>
+          <p class="note" id="instalar-ajuda" role="status"></p>
+          <div class="instalar-ios" id="instalar-ios" hidden>
+            <p><strong>No iPhone ou iPad (Safari):</strong></p>
+            <ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. Pronto: o selo dourado aparece na sua tela.</li></ol>
+          </div>
+        </div>
+      </section>
+      </div>
+
+
+
+
+
+
+
+
+
+
+      <p class="note privacidade wrap-txt"><strong>Privacidade (LGPD):</strong> guardamos seu nome, e-mail do Google, WhatsApp, CPF e pedidos para emitir e renovar o seu certificado, falar com você sobre o atendimento e calcular o bônus de indicação. O arquivo do certificado fica criptografado e cada download é registrado para a sua segurança. Não vendemos seus dados. Para ver, corrigir ou apagar seus dados, fale com a equipe da Selo Dourado.</p>
+    </div>
+  </main>
+
+  <footer class="wrap rodape" id="rodape">
+    <div class="rodape-marca">
+      <img class="rodape-selo" src="/img/selo-dourado-64.svg" data-fallback="/img/selo-dourado-64.png" alt="" width="40" height="40" decoding="async" loading="lazy">
+      <p><strong>Certificadora Selo Dourado</strong> — Certificação digital no padrão ICP-Brasil. Mais uma empresa do <a href="https://reisconsultoriacontabil.com.br/" target="_blank" rel="noopener noreferrer">Grupo Reis</a>.</p>
+    </div>
+    <!-- Textos editáveis: config.json > rodape (RAZAO_SOCIAL_RODAPE e CONTATO_RODAPE). O texto abaixo é só reserva sem JavaScript. -->
+    <p class="rodape-razao" data-rodape="RAZAO_SOCIAL_RODAPE">Grupo Reis — Divisão Tecnologia | Bem-Estar Higienizadora | CNPJ 13.553.740/0001-05</p>
+    <p class="rodape-contato" data-rodape="CONTATO_RODAPE">Rua Sete de Setembro, 71, sala 15, Centro, Rio de Janeiro - RJ, CEP 20.050-005 | Telefone fixo (21) 3952-1975 | Atendimento presencial somente com hora marcada.</p>
+    <nav class="foot-links" aria-label="Acessos do Grupo Reis">
+      <a href="https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/" target="_blank" rel="noopener noreferrer">Acessar a Carteira</a>
+      <a href="https://comunidade-cervantes.gruporeisglobal.com" target="_blank" rel="noopener noreferrer">Comunidade</a>
+      <a href="https://afiliado.gruporeisglobal.com" target="_blank" rel="noopener noreferrer">Indique e ganhe</a>
+      <a class="link-cliente" href="/cliente/" data-link-cliente>Área do Cliente</a>
+      <a class="link-gestor" href="https://gestor.gruporeisglobal.com/" data-link-gestor rel="noopener">Área do Gestor</a>
+    </nav>
+  </footer>
+  <noscript><p class="wrap">Ative o JavaScript para usar a área do cliente.</p></noscript>
+</body>
+</html>
