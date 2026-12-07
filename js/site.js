@@ -17,7 +17,7 @@
     var l = ler().map(function (a) { if (a.slug === slug) a.qtd += d; return a; }).filter(function (a) { return a.qtd > 0; });
     gravar(l);
   }
-  function total() { return ler().reduce(function (s, a) { var i = item(a.slug); return s + (i ? i.precoCheio * a.qtd : 0); }, 0); }
+  function total() { return ler().reduce(function (s, a) { var i = item(a.slug); return s + (i ? (i.precoCarteira != null ? i.precoCarteira : i.precoCheio) * a.qtd : 0); }, 0); }
   function desenhar() {
     var l = ler();
     document.querySelectorAll('[data-carrinho-contagem]').forEach(function (b) { b.textContent = l.reduce(function (s, a) { return s + a.qtd; }, 0); });
