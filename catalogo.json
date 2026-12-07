@@ -1,8 +1,25 @@
 {
   "loja": "Certificadora Selo Dourado",
   "atualizadoEm": "2026-12-07",
+  "observacao": "precoCheio = Pix pelo site/WhatsApp, em R$. precoCarteira = valor pago na Carteira Digital Sem Fronteira, em R$: 33% sobre o preço cheio (regra de 07/12/2026), arredondado em centavos. O equivalente em US$ vem do câmbio do dia. estado: ativo | oculto | arquivado (itens nunca são apagados).",
   "itens": [
-    { "slug": "e-cpf-a1", "nome": "Certificado digital e-CPF A1", "categoria": "Pessoa física", "medida": "arquivo A1, validade em geral de 1 ano", "precoCheio": 355.00, "precoCarteira": 237.85 },
-    { "slug": "e-cnpj-a1", "nome": "Certificado digital e-CNPJ A1", "categoria": "Pessoa jurídica", "medida": "arquivo A1, validade em geral de 1 ano", "precoCheio": 395.00, "precoCarteira": 264.65 }
+    {
+      "slug": "e-cpf-a1",
+      "nome": "Certificado digital e-CPF A1",
+      "categoria": "Pessoa física",
+      "medida": "arquivo A1, validade em geral de 1 ano",
+      "precoCheio": 355.0,
+      "precoCarteira": 237.85,
+      "estado": "ativo"
+    },
+    {
+      "slug": "e-cnpj-a1",
+      "nome": "Certificado digital e-CNPJ A1",
+      "categoria": "Pessoa jurídica",
+      "medida": "arquivo A1, validade em geral de 1 ano",
+      "precoCheio": 395.0,
+      "precoCarteira": 264.65,
+      "estado": "ativo"
+    }
   ]
 }

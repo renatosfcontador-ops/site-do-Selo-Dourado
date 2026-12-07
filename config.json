@@ -4,7 +4,7 @@
     "whatsapp": "",
     "dominio": "https://site-da-selo-dourado.gruporeisglobal.com",
     "carteiraUrl": "https://carteira-digital-sem-fronteira.gruporeisglobal.com/app/",
-    "gestorUrl": "/gestor/"
+    "gestorUrl": "https://gestor.gruporeisglobal.com/"
   },
   "chat": {
     "nome": "Jarvis",
@@ -12,5 +12,17 @@
     "modo": "on",
     "rota": "/api/chat",
     "entregaDias": 2
+  },
+  "rodape": {
+    "_comentario": "Textos do rodapé (site inteiro e área do cliente). Para trocar, edite só aqui. RAZAO_SOCIAL_RODAPE será trocado pelo Renato na próxima semana. Os mesmos textos estão escritos no HTML só como reserva para quem estiver sem JavaScript (js/rodape.js troca pelo valor daqui).",
+    "RAZAO_SOCIAL_RODAPE": "Grupo Reis — Divisão Tecnologia | Bem-Estar Higienizadora | CNPJ 13.553.740/0001-05",
+    "CONTATO_RODAPE": "Rua Sete de Setembro, 71, sala 15, Centro, Rio de Janeiro - RJ, CEP 20.050-005 | Telefone fixo (21) 3952-1975 | Atendimento presencial somente com hora marcada.",
+    "GESTOR_URL_PRODUCAO": "https://gestor.gruporeisglobal.com/",
+    "CLIENTE_URL": "/cliente/"
+  },
+  "login": {
+    "_comentario": "Login Google (Google Identity Services). O Client ID NÃO é segredo. O servidor (Worker jarvis-lojas-grupo-reis, variável de texto GOOGLE_CLIENT_ID) só aceita tokens com aud igual a este ID. O front pega o ID em /api/cliente/config.",
+    "GOOGLE_CLIENT_ID": "897531925271-cmn105et4o3623hjbaggmlvrte8vbm48.apps.googleusercontent.com",
+    "projetoGoogle": "iacom-gruporeis"
   }
 }
